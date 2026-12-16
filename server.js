@@ -10,7 +10,10 @@ const { HttpError, validateOrder } = require("./lib/orders");
 
 const ROOT = __dirname;
 const STATIC_ROOT = path.join(ROOT, "public");
-const DEFAULT_DATABASE = path.join(ROOT, "data", "orders.sqlite");
+const DEFAULT_DATABASE = path.join(
+  process.env.RAILWAY_VOLUME_MOUNT_PATH || path.join(ROOT, "data"),
+  "orders.sqlite"
+);
 const MAX_REQUEST_BYTES = 16 * 1024;
 const STATIC_FILES = new Map([
   ["/", ["index.html", "text/html; charset=utf-8"]],
