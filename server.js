@@ -81,34 +81,49 @@ function readJsonBody(request) {
 
 function createApplication(options = {}) {
   const databasePath = options.databasePath || DEFAULT_DATABASE;
-  fs.mkdirSync(path.dirname(databasePath), { recursive: true });
+  if (process.env.REQUIRE_DATABASE_URL === "true" && !process.env.DATABASE_URL) {
+    throw new Error("DATABASE_URL must be set for this deployment.");
+  }
 
-  const database = new DatabaseSync(databasePath);
-  database.exec(`
-    PRAGMA foreign_keys = ON;
-    PRAGMA journal_mode = WAL;
-    CREATE TABLE IF NOT EXISTS orders (
-      order_number TEXT PRIMARY KEY,
-      customer_name TEXT NOT NULL,
-      phone TEXT NOT NULL,
-      delivery_address TEXT NOT NULL,
-      latitude REAL,
-      longitude REAL,
-      payment_method TEXT NOT NULL CHECK (payment_method = 'cod'),
-      subtotal INTEGER NOT NULL CHECK (subtotal >= 0),
-      status TEXT NOT NULL DEFAULT 'received',
-      created_at TEXT NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS order_items (
-      id INTEGER PRIMARY KEY,
-      order_number TEXT NOT NULL REFERENCES orders(order_number) ON DELETE CASCADE,
-      product_id TEXT NOT NULL,
-      product_name TEXT NOT NULL,
-      unit_price INTEGER NOT NULL CHECK (unit_price >= 0),
-      quantity INTEGER NOT NULL CHECK (quantity BETWEEN 1 AND 20),
-      line_total INTEGER NOT NULL CHECK (line_total >= 0)
-    );
-  `);
+  const postgresHandlers = options.postgresHandlers || (
+    process.env.DATABASE_URL
+      ? {
+          createOrder: require("./api/orders"),
+          getOrder: require("./api/orders/[orderNumber]")
+        }
+      : null
+  );
+  let database;
+
+  if (!postgresHandlers) {
+    fs.mkdirSync(path.dirname(databasePath), { recursive: true });
+    database = new DatabaseSync(databasePath);
+    database.exec(`
+      PRAGMA foreign_keys = ON;
+      PRAGMA journal_mode = WAL;
+      CREATE TABLE IF NOT EXISTS orders (
+        order_number TEXT PRIMARY KEY,
+        customer_name TEXT NOT NULL,
+        phone TEXT NOT NULL,
+        delivery_address TEXT NOT NULL,
+        latitude REAL,
+        longitude REAL,
+        payment_method TEXT NOT NULL CHECK (payment_method = 'cod'),
+        subtotal INTEGER NOT NULL CHECK (subtotal >= 0),
+        status TEXT NOT NULL DEFAULT 'received',
+        created_at TEXT NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS order_items (
+        id INTEGER PRIMARY KEY,
+        order_number TEXT NOT NULL REFERENCES orders(order_number) ON DELETE CASCADE,
+        product_id TEXT NOT NULL,
+        product_name TEXT NOT NULL,
+        unit_price INTEGER NOT NULL CHECK (unit_price >= 0),
+        quantity INTEGER NOT NULL CHECK (quantity BETWEEN 1 AND 20),
+        line_total INTEGER NOT NULL CHECK (line_total >= 0)
+      );
+    `);
+  }
 
   const server = http.createServer(async (request, response) => {
     response.setHeader("X-Content-Type-Options", "nosniff");
@@ -126,7 +141,17 @@ function createApplication(options = {}) {
         return;
       }
       if (url.pathname === "/api/orders" && request.method === "POST") {
-        const order = validateOrder(await readJsonBody(request));
+        const body = await readJsonBody(request);
+        if (postgresHandlers) {
+          await postgresHandlers.createOrder({
+            method: request.method,
+            body,
+            headers: request.headers
+          }, response);
+          return;
+        }
+
+        const order = validateOrder(body);
         const orderNumber = `BP-${new Date().toISOString().slice(2, 10).replace(/-/g, "")}-${randomBytes(4).toString("hex").toUpperCase()}`;
         const createdAt = new Date().toISOString();
 
@@ -173,6 +198,15 @@ function createApplication(options = {}) {
 
       const orderMatch = url.pathname.match(/^\/api\/orders\/(BP-[A-Z0-9-]+)$/);
       if (orderMatch && request.method === "GET") {
+        if (postgresHandlers) {
+          await postgresHandlers.getOrder({
+            method: request.method,
+            query: { orderNumber: orderMatch[1] },
+            headers: request.headers
+          }, response);
+          return;
+        }
+
         const order = database.prepare(`
           SELECT order_number, subtotal, payment_method, status, created_at
           FROM orders WHERE order_number = ?
@@ -232,7 +266,7 @@ function createApplication(options = {}) {
   return {
     server,
     close() {
-      database.close();
+      if (database) database.close();
     }
   };
 }

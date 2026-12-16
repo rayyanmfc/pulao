@@ -186,3 +186,73 @@ test("catalog and cash-on-delivery orders work through the API", async (t) => {
     assert.equal(missingOrderResponse.status, 404);
   });
 });
+
+test("uses the Postgres handlers without creating a local SQLite database", async (t) => {
+  const temporaryDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "bhaya-pulao-postgres-"));
+  const databasePath = path.join(temporaryDirectory, "orders.sqlite");
+  const calls = [];
+  const application = createApplication({
+    databasePath,
+    postgresHandlers: {
+      async createOrder(request, response) {
+        calls.push({ type: "create", request });
+        response.writeHead(201, { "Content-Type": "application/json" });
+        response.end(JSON.stringify({ orderNumber: "BP-261217-ABCDEF12" }));
+      },
+      async getOrder(request, response) {
+        calls.push({ type: "get", request });
+        response.writeHead(200, { "Content-Type": "application/json" });
+        response.end(JSON.stringify({ orderNumber: request.query.orderNumber }));
+      }
+    }
+  });
+  await new Promise((resolve) => application.server.listen(0, "127.0.0.1", resolve));
+  const address = application.server.address();
+  const baseUrl = `http://127.0.0.1:${address.port}`;
+
+  t.after(async () => {
+    await new Promise((resolve, reject) => {
+      application.server.close((error) => error ? reject(error) : resolve());
+    });
+    application.close();
+    fs.rmSync(temporaryDirectory, { recursive: true, force: true });
+  });
+
+  const createResponse = await fetch(`${baseUrl}/api/orders`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ customerName: "Render Test" })
+  });
+  assert.equal(createResponse.status, 201);
+  assert.equal(calls[0].type, "create");
+  assert.deepEqual(calls[0].request.body, { customerName: "Render Test" });
+
+  const getResponse = await fetch(`${baseUrl}/api/orders/BP-261217-ABCDEF12`);
+  assert.equal(getResponse.status, 200);
+  assert.equal(calls[1].type, "get");
+  assert.equal(calls[1].request.query.orderNumber, "BP-261217-ABCDEF12");
+  assert.equal(fs.existsSync(databasePath), false);
+});
+
+test("requires DATABASE_URL when the deployment is configured for persistent storage", () => {
+  const previousRequireDatabaseUrl = process.env.REQUIRE_DATABASE_URL;
+  const previousDatabaseUrl = process.env.DATABASE_URL;
+  delete process.env.DATABASE_URL;
+  process.env.REQUIRE_DATABASE_URL = "true";
+
+  try {
+    assert.throws(
+      () => createApplication(),
+      { message: "DATABASE_URL must be set for this deployment." }
+    );
+  } finally {
+    if (previousRequireDatabaseUrl === undefined) {
+      delete process.env.REQUIRE_DATABASE_URL;
+    } else {
+      process.env.REQUIRE_DATABASE_URL = previousRequireDatabaseUrl;
+    }
+    if (previousDatabaseUrl !== undefined) {
+      process.env.DATABASE_URL = previousDatabaseUrl;
+    }
+  }
+});
