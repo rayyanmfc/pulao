@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Order Bhaya Pulao's fragrant yakhni pulao, biryani and homestyle favourites. Cash on delivery available.">
+  <title>Bhaya Pulao — Comfort, served slowly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="top-ribbon">
+    <span><i class="bi bi-geo-alt-fill"></i> Freshly made <span class="ribbon-divider">·</span> Delivery available <span class="ribbon-divider">·</span> Cash on delivery</span>
+    <a href="tel:+923371298510"><i class="bi bi-telephone-fill"></i> +92 337 1298510</a>
+  </div>
+
+  <nav class="navbar navbar-expand-lg site-nav sticky-top">
+    <div class="container">
+      <a class="navbar-brand brand-lockup" href="#home" aria-label="Bhaya Pulao home">
+        <img class="brand-logo" src="/bhaya-logo.png" alt="">
+        <span class="brand-name">BHAYA <span>PULAO</span></span>
+      </a>
+      <div class="nav-actions">
+        <button class="btn cart-nav-btn" data-bs-toggle="offcanvas" data-bs-target="#cartPanel" aria-controls="cartPanel">
+          <i class="bi bi-bag me-2"></i><span class="cart-button-label">Your bag</span><span id="nav-cart-count" class="cart-count">0</span>
+        </button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu">Our menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#story">Our story</a></li>
+          <li class="nav-item nav-order-link"><a class="nav-link" href="#menu">Order a favourite <i class="bi bi-arrow-up-right"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero-section" id="home">
+      <div class="container">
+        <div id="featuredCarousel" class="carousel slide hero-carousel" data-bs-pause="hover">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Beef yakhni pulao"></button>
+            <button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="1" aria-label="Chicken biryani"></button>
+          </div>
+          <div class="carousel-inner">
+            <article class="carousel-item active">
+              <div class="hero-slide hero-slide-beef">
+                <div class="hero-slide-copy">
+                  <p class="eyebrow">THE HOUSE FAVOURITE</p>
+                  <h1>Beef yakhni<br><em>made to share.</em></h1>
+                  <p>Slow-cooked broth, fragrant rice, and a little taste of home in every spoonful.</p>
+                  <a class="btn btn-gold" href="#menu">Explore the menu <i class="bi bi-arrow-right ms-2"></i></a>
+                </div>
+                <img class="hero-slide-image" src="/hero-beef.png" alt="Bhaya's beef yakhni pulao with fragrant rice">
+              </div>
+            </article>
+            <article class="carousel-item">
+              <div class="hero-slide hero-slide-biryani">
+                <div class="hero-slide-copy">
+                  <p class="eyebrow">FRESH FROM OUR KITCHEN</p>
+                  <h1>Biryani with<br><em>yakhni warmth.</em></h1>
+                  <p>Rich aroma, generous portions, and all the comfort of a meal made fresh.</p>
+                  <a class="btn btn-gold" href="#menu">Find your favourite <i class="bi bi-arrow-right ms-2"></i></a>
+                </div>
+                <img class="hero-slide-image" src="/hero-biryani.png" alt="Bhaya chicken biryani served with fragrant spices">
+              </div>
+            </article>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel" data-bs-slide="prev" aria-label="Previous featured dish">
+            <span class="carousel-control-icon"><i class="bi bi-chevron-left"></i></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#featuredCarousel" data-bs-slide="next" aria-label="Next featured dish">
+            <span class="carousel-control-icon"><i class="bi bi-chevron-right"></i></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="category-strip" aria-label="Menu categories">
+      <div class="container">
+        <div class="category-pills" role="group" aria-label="Filter menu by category">
+          <button class="category-pill active" data-category="all" aria-pressed="true"><i class="bi bi-grid"></i> All dishes <span>08</span></button>
+          <button class="category-pill" data-category="rice" aria-pressed="false"><i class="bi bi-egg-fried"></i> Pulao & biryani</button>
+          <button class="category-pill" data-category="sides" aria-pressed="false"><i class="bi bi-cup-hot"></i> Sides & dessert</button>
+        </div>
+      </div>
+    </nav>
+
+    <section class="menu-section section-space" id="menu">
+      <div class="container">
+        <div class="menu-heading-row">
+          <div class="section-heading">
+            <p class="eyebrow"><span class="eyebrow-line"></span> FRESH FROM OUR KITCHEN</p>
+            <h2>Popular <em>items</em></h2>
+            <p>Most ordered right now. Find something delicious for the table.</p>
+          </div>
+          <div class="menu-side-note"><span class="menu-side-note-star">✳</span><span>Good things take time.<br>Our rice is worth the wait.</span></div>
+        </div>
+
+        <div class="menu-controls">
+          <label class="search-box">
+            <i class="bi bi-search"></i>
+            <input id="menu-search" type="search" placeholder="Find a dish..." aria-label="Search menu">
+            <kbd>/</kbd>
+          </label>
+        </div>
+        <div class="row g-4" id="menu-grid" aria-live="polite">
+          <div class="col-12"><p class="menu-loading"><span class="loading-dot"></span> Bringing up the menu...</p></div>
+        </div>
+        <div id="site-notice" class="site-notice" role="status" aria-live="polite" hidden></div>
+        <p class="menu-footnote"><i class="bi bi-info-circle"></i> Prices are in PKR. Every order is confirmed before it’s prepared.</p>
+      </div>
+    </section>
+
+    <section class="promise-strip" aria-label="What makes Bhaya Pulao special">
+      <div class="container promise-grid">
+        <div class="promise-item"><span class="promise-icon"><i class="bi bi-fire"></i></span><div><strong>Fresh from the pot</strong><small>Prepared with care</small></div></div>
+        <div class="promise-item"><span class="promise-icon"><i class="bi bi-flower1"></i></span><div><strong>Yakhni, done right</strong><small>Deep, comforting flavour</small></div></div>
+        <div class="promise-item"><span class="promise-icon"><i class="bi bi-geo-alt"></i></span><div><strong>To your doorstep</strong><small>Share your delivery location</small></div></div>
+        <div class="promise-item"><span class="promise-icon"><i class="bi bi-wallet2"></i></span><div><strong>Pay when it arrives</strong><small>Cash on delivery</small></div></div>
+      </div>
+    </section>
+
+    <section class="how-section">
+      <div class="container">
+        <div class="how-heading">
+          <p class="eyebrow"><span class="eyebrow-line"></span> EASY AS ONE, TWO, THREE</p>
+          <h2>From our kitchen<br>to your <em>table.</em></h2>
+        </div>
+        <div class="how-steps">
+          <article class="how-step">
+            <span class="step-number">01</span>
+            <span class="step-icon"><i class="bi bi-basket2"></i></span>
+            <h3>Pick your plates</h3>
+            <p>Add your favourite pulao, biryani and sides to your bag.</p>
+          </article>
+          <article class="how-step">
+            <span class="step-number">02</span>
+            <span class="step-icon"><i class="bi bi-pin-map"></i></span>
+            <h3>Tell us where</h3>
+            <p>Enter your address and share a GPS pin, or simply type the directions.</p>
+          </article>
+          <article class="how-step">
+            <span class="step-number">03</span>
+            <span class="step-icon"><i class="bi bi-cash-coin"></i></span>
+            <h3>Pay at your door</h3>
+            <p>Your order is cash on delivery. Pay when your meal arrives.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-section section-space" id="story">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6 story-visual">
+            <div class="story-photo-wrap"><img src="/Capture1.PNG" alt="A plate of fragrant Bhaya chicken biryani"></div>
+            <div class="story-photo-stamp"><span>GOOD FOOD<br>BRINGS US<br><b>TOGETHER</b></span><i class="bi bi-stars"></i></div>
+            <span class="story-photo-caption">A little warmth, one plate at a time.</span>
+          </div>
+          <div class="col-lg-6 story-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> A LITTLE ABOUT US</p>
+            <h2>Some flavours just feel like <em>home.</em></h2>
+            <p>We believe a memorable meal starts with honest ingredients and the patience to do things right. At Bhaya Pulao, every plate is made to bring a little warmth to your table — and give you a reason to come back.</p>
+            <a class="text-link" href="#menu">Come see what’s cooking <i class="bi bi-arrow-right"></i></a>
+            <div class="story-signoff"><span class="signoff-line"></span><span>With love, Bhaya Pulao</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="order-banner">
+      <div class="container">
+        <div class="order-banner-inner">
+          <div><p class="eyebrow">YOUR NEXT FAVOURITE IS WAITING</p><h2>Let’s make dinner <em>easy.</em></h2><p>Choose your dishes. We’ll take care of the rest.</p></div>
+          <a class="btn btn-gold btn-lg" href="#menu">Build your order <i class="bi bi-arrow-right ms-2"></i></a>
+          <span class="banner-doodle" aria-hidden="true">✳</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="navbar-brand brand-lockup" href="#home">
+        <img class="brand-logo" src="/bhaya-logo.png" alt="">
+        <span class="brand-name">BHAYA <span>PULAO</span></span>
+      </a>
+      <p>Good food, shared generously.<br>Made with care in every pot.</p>
+      <a class="footer-catalogue" href="https://wa.me/c/923371298510" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i> Browse our WhatsApp catalogue <i class="bi bi-arrow-up-right"></i></a>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> Bhaya Pulao</span><span>Freshly cooked. Delivered with love.</span><a href="#home">Back to top <i class="bi bi-arrow-up"></i></a></div>
+  </footer>
+
+  <div class="offcanvas offcanvas-end cart-panel" tabindex="-1" id="cartPanel" aria-labelledby="cartPanelLabel">
+    <div class="offcanvas-header">
+      <div><p class="eyebrow mb-1">GOOD CHOICE</p><h2 class="offcanvas-title" id="cartPanelLabel">Your bag<span class="bag-heading-dot">.</span></h2></div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="cart-items" class="cart-items"></div>
+      <div id="cart-empty" class="cart-empty"><i class="bi bi-basket2"></i><strong>Your bag is taking a breather</strong><span>Add something delicious from the menu.</span><button class="btn btn-outline-gold mt-3" data-bs-dismiss="offcanvas">Back to the menu</button></div>
+      <div class="cart-summary mt-auto">
+        <div class="d-flex justify-content-between align-items-center"><span>Order subtotal</span><strong id="cart-total">PKR 0</strong></div>
+        <small>Delivery fee, if any, will be confirmed with your order.</small>
+        <button id="checkout-button" class="btn btn-gold w-100 mt-3" disabled>Checkout <span>·</span> Cash on delivery <i class="bi bi-arrow-right ms-auto"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade checkout-modal" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div><p class="eyebrow mb-1">JUST A FEW DETAILS</p><h2 class="modal-title" id="checkoutTitle">Let’s get it to you<span class="bag-heading-dot">.</span></h2></div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close checkout"></button>
+        </div>
+        <div class="modal-body">
+          <form id="checkout-form" novalidate>
+            <div class="checkout-grid">
+              <div class="checkout-fields">
+                <div class="checkout-section-title"><span>01</span><div><h3>Your details</h3><p>So we know who to hand dinner to.</p></div></div>
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label class="form-label" for="customer-name">Full name</label>
+                    <input class="form-control" id="customer-name" name="customerName" type="text" autocomplete="name" maxlength="80" placeholder="Your name" required>
+                    <div class="invalid-feedback">Please enter your name.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="customer-phone">Phone / WhatsApp number</label>
+                    <input class="form-control" id="customer-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="03XX XXXXXXX" required>
+                    <div class="invalid-feedback">Please enter a valid phone number.</div>
+                  </div>
+                </div>
+
+                <div class="checkout-section-title address-title"><span>02</span><div><h3>Delivery address</h3><p>A good landmark helps us find you.</p></div></div>
+                <label class="form-label" for="delivery-address">Street, house number & area</label>
+                <textarea class="form-control address-input" id="delivery-address" name="address" rows="3" maxlength="400" autocomplete="street-address" placeholder="House / flat, street, area, city and a nearby landmark" required></textarea>
+                <div class="invalid-feedback">Please enter your full delivery address.</div>
+
+                <div class="location-card">
+                  <div class="location-icon"><i class="bi bi-crosshair"></i></div>
+                  <div class="location-copy"><strong>Pin your location</strong><span id="location-status" aria-live="polite">Optional, but it helps your rider find you.</span></div>
+                  <button class="btn btn-location" id="location-button" type="button"><i class="bi bi-geo-alt"></i><span>Use GPS</span></button>
+                </div>
+                <a class="location-map-link" id="location-map-link" target="_blank" rel="noopener noreferrer" hidden><i class="bi bi-map"></i> View your selected pin on map</a>
+
+                <div class="checkout-section-title payment-title"><span>03</span><div><h3>Payment</h3><p>No online payment, no surprises.</p></div></div>
+                <div class="payment-card">
+                  <span class="payment-icon"><i class="bi bi-cash-stack"></i></span>
+                  <span><strong>Cash on delivery</strong><small>Pay in cash when your order arrives.</small></span>
+                  <span class="payment-selected"><i class="bi bi-check-lg"></i> Selected</span>
+                </div>
+              </div>
+
+              <aside class="checkout-summary">
+                <p class="eyebrow">YOUR ORDER</p>
+                <h3>A good choice.</h3>
+                <div id="checkout-items" class="checkout-items"></div>
+                <div class="checkout-total"><span>Subtotal</span><strong id="checkout-total">PKR 0</strong></div>
+                <p class="checkout-delivery-note"><i class="bi bi-info-circle"></i> We’ll confirm delivery details and any delivery fee with you.</p>
+              </aside>
+            </div>
+            <div class="checkout-error" id="checkout-error" role="alert" hidden></div>
+            <button class="btn btn-gold place-order-button" id="place-order-button" type="submit"><span>Place COD order</span><i class="bi bi-arrow-right"></i></button>
+            <p class="checkout-privacy"><i class="bi bi-lock"></i> Your details are used only to deliver this order.</p>
+          </form>
+
+          <div id="order-success" class="order-success" hidden aria-live="polite">
+            <div class="success-icon"><i class="bi bi-check-lg"></i></div>
+            <p class="eyebrow">ORDER RECEIVED</p>
+            <h3>We’re on it<span class="bag-heading-dot">.</span></h3>
+            <p class="success-copy">Your order is in our kitchen queue. We’ll confirm your delivery details by phone.</p>
+            <div class="success-reference"><span>YOUR ORDER NUMBER</span><strong id="success-order-number"></strong></div>
+            <div class="success-summary"><span>Cash on delivery</span><strong id="success-order-total"></strong></div>
+            <button class="btn btn-gold success-close" type="button" data-bs-dismiss="modal">Lovely, thank you</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/script.js"></script>
+</body>
+</html>
